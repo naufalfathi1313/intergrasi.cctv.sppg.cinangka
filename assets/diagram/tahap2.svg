@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="482" height="250" preserveAspectRatio="xMinYMin meet" viewBox="0 0 482 250" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="482" height="250"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-250)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="2" y="22" width="330" height="222" rx="6" ry="6" style="stroke: rgb(68%,73%,78%); stroke-linecap: butt; stroke-width: 0.8; fill: none; fill-rule: evenodd; stroke-dasharray: 3, 2;"/>
+			<text x="8" y="234" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,468) scale(1,-1)">LAN SPPG  192.168.1.0/24</text>
+			<rect x="12" y="208" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="212.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,424) scale(1,-1)">CAM-A01</text>
+			<rect x="12" y="189" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="193.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,386) scale(1,-1)">CAM-A02</text>
+			<rect x="12" y="170" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="174.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,348) scale(1,-1)">CAM-A03</text>
+			<rect x="12" y="151" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="155.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,310) scale(1,-1)">CAM-A04</text>
+			<rect x="12" y="132" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="136.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,272) scale(1,-1)">CAM-A05</text>
+			<rect x="12" y="113" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="117.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,234) scale(1,-1)">CAM-A06</text>
+			<rect x="12" y="94" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="98.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,196) scale(1,-1)">CAM-A07</text>
+			<rect x="12" y="75" width="58" height="14" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,54%,43%); fill-rule: evenodd;"/>
+			<text x="26.3348" y="79.4" style="font-family: Helvetica-Bold; font-size: 6.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,158) scale(1,-1)">CAM-A08</text>
+			<rect x="105" y="150" width="74" height="40" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,20%,35%); fill-rule: evenodd;"/>
+			<text x="118.0775" y="171.5" style="font-family: Helvetica-Bold; font-size: 7px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,343) scale(1,-1)">DVR Hikvision</text>
+			<text x="118.07679999999999" y="162.5" style="font-family: Helvetica; font-size: 5.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,325) scale(1,-1)">8 ch | 192.168.1.64</text>
+			<path d="M 70,215 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,196 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,177 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,158 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,139 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,120 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,101 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 70,82 L 105,170 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<rect x="215" y="150" width="82" height="40" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(41%,29%,57%); fill-rule: evenodd;"/>
+			<text x="230.912" y="171.5" style="font-family: Helvetica-Bold; font-size: 7px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,343) scale(1,-1)">Switch TP-Link</text>
+			<text x="231.724" y="162.5" style="font-family: Helvetica; font-size: 5.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,325) scale(1,-1)">Omada Easy 5-port</text>
+			<path d="M 179,170 L 215,170 Z" style="stroke: rgb(7%,20%,35%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<rect x="215" y="60" width="82" height="46" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,20%,35%); fill-rule: evenodd;"/>
+			<text x="235.385" y="84.5" style="font-family: Helvetica-Bold; font-size: 7px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,169) scale(1,-1)">PC / Mini PC</text>
+			<text x="229.04160000000002" y="75.5" style="font-family: Helvetica; font-size: 5.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,151) scale(1,-1)">Ubuntu 24.04+ | .1.10</text>
+			<text x="233.239" y="68" style="font-family: Helvetica; font-size: 6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,136) scale(1,-1)">agent + Tailscale</text>
+			<path d="M 256,150 L 256,106 Z" style="stroke: rgb(7%,20%,35%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<rect x="105" y="60" width="74" height="40" rx="4" ry="4" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,47%,12%); fill-rule: evenodd;"/>
+			<text x="124.108" y="81.5" style="font-family: Helvetica-Bold; font-size: 7px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,163) scale(1,-1)">Router ISP</text>
+			<text x="123.06360000000001" y="72.5" style="font-family: Helvetica; font-size: 5.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,145) scale(1,-1)">IndiHome | .1.1</text>
+			<path d="M 215,160 L 179,85 Z" style="stroke: rgb(7%,20%,35%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<rect x="360" y="150" width="112" height="40" rx="20.0" ry="20.0" style="stroke: rgb(35%,40%,43%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="402.4321" y="171.5" style="font-family: Helvetica-Bold; font-size: 7.4px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,343) scale(1,-1)">Internet</text>
+			<text x="388.2612" y="162.5" style="font-family: Helvetica; font-size: 6.2px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,325) scale(1,-1)">IndiHome 300 Mbps</text>
+			<path d="M 142,60 L 142,40 Z" style="stroke: rgb(35%,40%,43%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 142,40 L 416,40 Z" style="stroke: rgb(35%,40%,43%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 416,40 L 416,150 Z" style="stroke: rgb(35%,40%,43%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="360" y="70" width="112" height="40" rx="20.0" ry="20.0" style="stroke: rgb(69%,22%,28%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="395.2356" y="91.5" style="font-family: Helvetica-Bold; font-size: 7.4px;fill: rgb(69%,22%,28%); stroke:none;" transform="translate(0,183) scale(1,-1)">BGN SIPGN</text>
+			<text x="388.4317" y="82.5" style="font-family: Helvetica; font-size: 6.2px;fill: rgb(69%,22%,28%); stroke:none;" transform="translate(0,165) scale(1,-1)">cctv-sipgn.bgn.go.id</text>
+			<path d="M 297,90 L 360,90 Z" style="stroke: rgb(69%,22%,28%); stroke-linecap: butt; stroke-width: 1.8; stroke-dasharray: 4, 2;"/>
+			<text x="321.6264" y="95" style="font-family: Helvetica-Bold; font-size: 6.2px;fill: rgb(69%,22%,28%); stroke:none;" transform="translate(0,190) scale(1,-1)">VPN</text>
+			<text x="314.6194" y="80" style="font-family: Helvetica; font-size: 5.8px;fill: rgb(69%,22%,28%); stroke:none;" transform="translate(0,160) scale(1,-1)">10.128.x.x</text>
+			<path d="M 6,9 L 24,9 Z" style="stroke: rgb(12%,54%,43%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<text x="28" y="6.7" style="font-family: Helvetica; font-size: 6.4px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,13) scale(1,-1)">Koaksial</text>
+			<path d="M 70.4,9 L 88.4,9 Z" style="stroke: rgb(7%,20%,35%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<text x="92.4" y="6.7" style="font-family: Helvetica; font-size: 6.4px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,13) scale(1,-1)">Ethernet UTP</text>
+			<path d="M 148,9 L 166,9 Z" style="stroke: rgb(69%,22%,28%); stroke-linecap: butt; stroke-width: 1.6; stroke-dasharray: 4, 2;"/>
+			<text x="170.0" y="6.7" style="font-family: Helvetica; font-size: 6.4px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,13) scale(1,-1)">Terowongan VPN (Tailscale)</text>
+			<path d="M 271.8,9 L 289.8,9 Z" style="stroke: rgb(35%,40%,43%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<text x="293.8" y="6.7" style="font-family: Helvetica; font-size: 6.4px;fill: rgb(35%,40%,43%); stroke:none;" transform="translate(0,13) scale(1,-1)">WAN</text>
+		</g>
+	</g>
+</svg>

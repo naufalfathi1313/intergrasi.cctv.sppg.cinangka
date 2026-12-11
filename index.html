@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Integrasi CCTV SPPG ke BGN SIPGN | Naufal Fathir</title>
+<meta name="description" content="Panduan ringkas integrasi CCTV dapur SPPG ke BGN SIPGN. Studi kasus SPPG Cinangka, Purwakarta. Disusun oleh Naufal Fathir, Expert Security & Network Engineer.">
+<meta name="author" content="Naufal Fathir">
+<style>
+  :root{
+    --navy:#12355B; --teal:#1F8A70; --orange:#E07A1F; --red:#B23A48; --purple:#6A4C93;
+    --ink:#1d2730; --muted:#5B6770; --line:#d9e1e8; --bg:#f6f8fa; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.65;color:var(--ink);background:var(--bg)}
+  a{color:var(--teal)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  header.nav strong{font-size:16px;letter-spacing:.2px}
+  header.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+  header.nav nav a{color:#cfe0f0;text-decoration:none;font-size:15px}
+  header.nav nav a:hover{color:#fff}
+  .hero{background:var(--navy);color:#fff;padding:56px 0 64px;border-bottom:6px solid var(--teal)}
+  .eyebrow{font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#9fc3e6}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0 14px}
+  .hero p{font-size:20px;color:#dbe7f2;max-width:680px;margin:0 0 26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:17px}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.ghost{border:2px solid #9fc3e6;color:#fff}
+  .byline{margin-top:28px;font-size:15px;color:#b9cfe3}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:30px;color:var(--navy);margin:0 0 8px}
+  h3{font-size:21px;color:var(--teal);margin:28px 0 8px}
+  .lead{color:var(--muted);margin:0 0 24px;max-width:720px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .card b{display:block;font-size:19px;color:var(--navy)}
+  .card .as{color:var(--orange);font-weight:600;font-size:15px}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0;font-weight:700;font-size:18px}
+  .flow span{background:var(--navy);color:#fff;padding:8px 14px;border-radius:6px}
+  .flow span.bgn{background:var(--red)}
+  .flow i{font-style:normal;color:var(--muted)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+  .tabs button{font:inherit;font-size:16px;padding:10px 16px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+  .panel img{width:100%;height:auto;display:block}
+  .simple{background:#e8f6f0;border-left:5px solid var(--teal);padding:14px 18px;border-radius:6px;margin-top:14px}
+  .note{background:#fff4e5;border-left:5px solid var(--orange);padding:14px 18px;border-radius:6px;margin-top:18px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:16px}
+  th{background:var(--navy);color:#fff}
+  tr:nth-child(even) td{background:#f1f5f9}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{padding:6px 0 6px 32px;position:relative}
+  ul.check li::before{content:"✓";position:absolute;left:4px;color:var(--teal);font-weight:700}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+  summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--navy);list-style:none;position:relative;padding-right:48px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:20px;top:12px;font-size:24px;color:var(--teal)}
+  details[open] summary::after{content:"–"}
+  details p{margin:0;padding:0 20px 18px;color:var(--ink)}
+  .todo label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+  .todo input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal)}
+  .progress{height:10px;background:#e3e9ef;border-radius:6px;overflow:hidden;margin:6px 0 16px}
+  .progress div{height:100%;width:0;background:var(--teal);transition:width .3s}
+  .cta{background:var(--navy);color:#fff;text-align:center;padding:64px 0;border:0}
+  .cta h2{color:#fff}
+  .cta p{color:#dbe7f2;max-width:640px;margin:0 auto 24px}
+  .author{font-size:20px;margin-bottom:22px}
+  .author small{display:block;color:#9fc3e6;font-size:16px}
+  footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+  @media print{header.nav,.tabs,.btns{display:none}.panel[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>Integrasi CCTV SPPG</strong>
+    <nav>
+      <a href="#ringkas">Ringkasan</a>
+      <a href="#studi-kasus">Studi Kasus</a>
+      <a href="#langkah">Langkah</a>
+      <a href="#dua-dvr">2 DVR</a>
+      <a href="#faq">FAQ</a>
+      <a href="#konsultasi">Konsultasi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Panduan Ringkas · Versi 1.1</div>
+    <h1>Integrasi CCTV Dapur SPPG<br>ke BGN SIPGN</h1>
+    <p>Langkah sederhana dari 8 kamera sampai 12 kamera yang terhubung ke BGN. Studi kasusnya SPPG Cinangka, Purwakarta. Semoga bisa jadi contoh untuk dapur lain.</p>
+    <div class="btns">
+      <a class="btn primary" href="assets/panduan-ringkas-cctv-sppg.pdf" download>Unduh PDF Panduan</a>
+      <a class="btn ghost" href="https://naufalfathir.my.id" target="_blank" rel="noopener">Konsultasi Gratis</a>
+    </div>
+    <div class="byline">Disusun oleh <b>Naufal Fathir</b> · Expert Security &amp; Network Engineer</div>
+  </div>
+</div>
+
+<section id="ringkas">
+  <div class="wrap">
+    <h2>Penjelasan Sederhana</h2>
+    <p class="lead">Tidak perlu jadi orang IT. Bayangkan sistem CCTV seperti ini:</p>
+    <div class="grid g3">
+      <div class="card"><b>Kamera</b><span class="as">ibarat mata</span><br>Melihat kegiatan di dapur.</div>
+      <div class="card"><b>DVR</b><span class="as">ibarat brankas rekaman</span><br>Menyimpan rekaman semua kamera.</div>
+      <div class="card"><b>Komputer Ubuntu</b><span class="as">ibarat kurir</span><br>Mengambil gambar dari DVR dan mengirimkannya.</div>
+      <div class="card"><b>VPN</b><span class="as">ibarat jalan tol khusus</span><br>Jalur aman yang hanya dipakai BGN.</div>
+      <div class="card"><b>BGN SIPGN</b><span class="as">ibarat kantor pusat</span><br>Tempat BGN memantau semua dapur.</div>
+      <div class="card"><b>Channel</b><span class="as">ibarat jalur</span><br>1 channel = 1 kamera. 8 channel = bisa 8 kamera.</div>
+    </div>
+    <div class="flow"><span>Kamera</span><i>→</i><span>DVR</span><i>→</i><span>Komputer kurir</span><i>→</i><span>VPN</span><i>→</i><span class="bgn">BGN</span></div>
+    <div class="simple">Rekaman tetap tersimpan di dapur. BGN hanya ikut memantau lewat jalur aman.</div>
+  </div>
+</section>
+
+<section id="studi-kasus">
+  <div class="wrap">
+    <h2>Studi Kasus: Rencana SPPG Cinangka</h2>
+    <p class="lead">Target akhir: 12 kamera (8 analog + 4 IP), 1 DVR, 1 komputer Ubuntu, internet IndiHome 300 Mbps. Total 14 perangkat inti.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="t1">Tahap 1 · 8 kamera</button>
+      <button role="tab" aria-selected="false" data-t="t2">Tahap 2 · Terhubung BGN</button>
+      <button role="tab" aria-selected="false" data-t="t3">Tahap 3 · 12 kamera</button>
+    </div>
+    <div class="panel" id="t1">
+      <img src="assets/diagram/tahap1.svg" alt="Diagram tahap 1: 8 kamera analog ke DVR, monitor, router">
+      <div class="simple"><b>Bahasa sederhana:</b> 8 kamera mengirim gambar lewat kabel ke DVR. Gambarnya hanya bisa ditonton di layar dapur.</div>
+    </div>
+    <div class="panel" id="t2" hidden>
+      <img src="assets/diagram/tahap2.svg" alt="Diagram tahap 2: DVR, switch, PC Ubuntu dengan VPN ke BGN SIPGN">
+      <div class="simple"><b>Bahasa sederhana:</b> ditambah 1 komputer sebagai kurir. Kurir mengantar gambar ke BGN lewat jalan tol khusus (VPN). DVR tidak perlu dibuka ke internet.</div>
+    </div>
+    <div class="panel" id="t3" hidden>
+      <img src="assets/diagram/tahap3.svg" alt="Diagram tahap 3: 8 kamera analog dan 4 kamera IP ke DVR hybrid, PC Ubuntu, VPN ke BGN">
+      <div class="simple"><b>Bahasa sederhana:</b> ditambah 4 kamera baru (kamera IP) yang cukup pakai 1 kabel untuk internet sekaligus listrik (PoE). Semua masuk ke DVR yang sama, jadi BGN melihat 12 kamera.</div>
+      <div class="note"><b>Cek dulu:</b> pastikan DVR mendukung kamera IP tambahan (lihat model di label DVR). Kalau tidak, pakai perekam kedua seperti skenario 2 DVR di bawah.</div>
+    </div>
+    <div class="note">Denah asli SPPG Cinangka sengaja tidak ditampilkan demi privasi. Semua alamat IP di sini hanya contoh.</div>
+  </div>
+</section>
+
+<section id="langkah">
+  <div class="wrap">
+    <h2>Syarat &amp; 6 Langkah Integrasi</h2>
+    <h3>Yang perlu disiapkan</h3>
+    <ul class="check">
+      <li>Komputer / Mini PC dengan <b>Ubuntu 24.04 atau lebih baru</b> (26.04 disarankan), pakai <b>kabel LAN</b>, menyala 24 jam.</li>
+      <li>Monitor, keyboard, mouse, serta <b>username &amp; password DVR</b>.</li>
+      <li>DVR dan komputer <b>satu jaringan</b> (contoh 192.168.1.x). IP DVR dibuat tetap.</li>
+      <li>Upload internet cukup: kira-kira 1–4 Mbps per kamera. Cek dengan speedtest.</li>
+      <li>UPS disarankan supaya tidak putus saat listrik padam.</li>
+    </ul>
+    <h3>Langkah-langkahnya</h3>
+    <table>
+      <tr><th>Langkah</th><th>Yang dilakukan</th><th>Tanda berhasil</th></tr>
+      <tr><td>1. Baca panduan</td><td>Panduan CCTV BGN v4.2, siapkan kode SPPG</td><td>Data lengkap</td></tr>
+      <tr><td>2. VPN</td><td>Jalankan skrip VPN resmi BGN di komputer</td><td>Muncul IP 10.128.x.x</td></tr>
+      <tr><td>3. Agent</td><td>Jalankan skrip install dari portal SIPGN</td><td>Service agent aktif</td></tr>
+      <tr><td>4. Tambah DVR</td><td>Isi IP, port, user, password DVR di portal</td><td>DVR online</td></tr>
+      <tr><td>5. Tambah channel</td><td>Hikvision: <code>/Streaming/Channels/101</code> (ch 1), <code>201</code> (ch 2), dst.</td><td>Video tampil</td></tr>
+      <tr><td>6. Verifikasi</td><td>Cek semua kamera di dashboard</td><td>Semua aktif</td></tr>
+    </table>
+    <div class="note"><b>Keamanan:</b> skrip instalasi berisi kunci rahasia dan berbatas waktu. Hapus setelah dipakai (termasuk dari Trash) dan jangan dibagikan ke SPPG lain. Ganti password bawaan DVR dan kamera.</div>
+  </div>
+</section>
+
+<section id="dua-dvr">
+  <div class="wrap">
+    <h2>Skenario: Dapur dengan 2 DVR (8 ch + 4 ch)</h2>
+    <div class="simple" style="margin:0 0 18px"><b>Bisa.</b> Cukup 1 komputer. Kedua DVR ada di jaringan yang sama dengan IP berbeda, lalu didaftarkan sebagai <b>2 perangkat terpisah</b> di portal SIPGN. Hasilnya 12 channel.</div>
+    <div class="panel"><img src="assets/diagram/dua-dvr.svg" alt="Diagram dua DVR, satu PC agent, satu jalur VPN ke BGN"></div>
+    <ul class="check" style="margin-top:18px">
+      <li>IP kedua DVR berbeda dan tetap (contoh .64 dan .65); RTSP aktif di keduanya.</li>
+      <li>Catat user/password tiap DVR terpisah; samakan jam kedua DVR.</li>
+      <li>Beri nama jelas: DVR-A CH01–08, DVR-B CH01–04.</li>
+      <li>Konfirmasi ke BGN saat Bimtek soal batas jumlah perangkat per SPPG.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Tanya Jawab (FAQ)</h2>
+    <p class="lead">Klik pertanyaan untuk melihat jawabannya.</p>
+    <details><summary>Apakah kamera lama (analog) harus diganti?</summary><p>Tidak. Kamera analog yang sudah ada tetap bisa dipakai, asal tersambung ke DVR.</p></details>
+    <details><summary>Apakah BGN bisa mengendalikan atau menghapus rekaman kami?</summary><p>Tidak. Rekaman tetap tersimpan di DVR dapur. BGN hanya ikut memantau tampilan kamera lewat jalur aman (VPN).</p></details>
+    <details><summary>Kenapa harus ada komputer tambahan?</summary><p>Komputer ini bertugas sebagai kurir yang mengirim gambar dari DVR ke BGN. DVR tidak bisa mengirim sendiri.</p></details>
+    <details><summary>Boleh pakai laptop bekas?</summary><p>Boleh, asal masih sehat, di-install Ubuntu 24.04 atau lebih baru, tersambung kabel LAN, dan menyala 24 jam.</p></details>
+    <details><summary>Apakah komputernya harus menyala terus?</summary><p>Ya. Kalau komputer mati, tampilan kamera di BGN ikut terputus. Rekaman di DVR tetap jalan.</p></details>
+    <details><summary>Berapa kecepatan internet yang dibutuhkan?</summary><p>Yang penting kecepatan upload. Perkiraan 1–4 Mbps per kamera. Paket IndiHome 300 Mbps umumnya cukup. Cek dengan speedtest.</p></details>
+    <details><summary>Bisa pakai WiFi saja, tanpa kabel?</summary><p>Komputer dan DVR sebaiknya pakai kabel LAN supaya stabil. WiFi cukup untuk HP dan laptop staf.</p></details>
+    <details><summary>Punya 2 DVR, bisa?</summary><p>Bisa. Kedua DVR satu jaringan, IP berbeda, cukup 1 komputer, lalu didaftarkan sebagai 2 perangkat di portal.</p></details>
+    <details><summary>DVR bukan merek Hikvision, bisa?</summary><p>Umumnya bisa selama DVR mendukung RTSP/ONVIF, tetapi alamat videonya berbeda. Konfirmasi saat Bimtek BGN.</p></details>
+    <details><summary>Apakah perlu buka port atau IP publik?</summary><p>Tidak perlu. Semua lewat VPN BGN, jadi lebih aman.</p></details>
+    <details><summary>Berapa lama prosesnya?</summary><p>Jika perangkat dan data sudah siap, biasanya selesai dalam 1 hari kerja. Persiapan alat yang paling lama.</p></details>
+    <details><summary>Kalau bingung atau gagal, tanya ke mana?</summary><p>Ikuti Bimtek BGN, atau hubungi konsultasi gratis di <a href="https://naufalfathir.my.id" target="_blank" rel="noopener">naufalfathir.my.id</a>.</p></details>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="wrap">
+    <h2>Checklist Akhir</h2>
+    <p class="lead">Centang satu per satu. Centangan tersimpan di perangkat ini.</p>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="todo" id="todo">
+      <label><input type="checkbox"> Komputer Ubuntu tersambung kabel LAN, IP tetap</label>
+      <label><input type="checkbox"> VPN aktif (IP 10.128.x.x)</label>
+      <label><input type="checkbox"> Agent berjalan dan otomatis aktif saat komputer dinyalakan</label>
+      <label><input type="checkbox"> DVR online di portal SIPGN</label>
+      <label><input type="checkbox"> Semua kamera tampil di dashboard</label>
+      <label><input type="checkbox"> Skrip instalasi sudah dihapus; password bawaan sudah diganti</label>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="konsultasi">
+  <div class="wrap">
+    <div class="author"><b>Naufal Fathir</b><small>Expert Security &amp; Network Engineer</small></div>
+    <h2>Konsultasi Gratis</h2>
+    <p>Berpengalaman langsung merencanakan dan mengintegrasikan CCTV dapur SPPG ke BGN SIPGN. Siap membantu dapur lain mulai dari perencanaan perangkat, pengecekan jaringan, sampai pendampingan integrasi.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="https://naufalfathir.my.id" target="_blank" rel="noopener">naufalfathir.my.id</a>
+      <a class="btn ghost" href="assets/panduan-ringkas-cctv-sppg.pdf" download>Unduh PDF</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Naufal Fathir · Acuan: Panduan Integrasi CCTV BGN v4.2. Alamat IP di halaman ini hanya contoh.</footer>
+
+<script>
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    ['t1','t2','t3'].forEach(id => document.getElementById(id).hidden = id !== b.dataset.t);
+  }));
+  const boxes = [...document.querySelectorAll('#todo input')], KEY = 'cctv-checklist';
+  const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+  const upd = () => {
+    document.getElementById('bar').style.width = (boxes.filter(b => b.checked).length / boxes.length * 100) + '%';
+    localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked)));
+  };
+  boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener('change', upd); });
+  upd();
+</script>
+</body>
+</html>
